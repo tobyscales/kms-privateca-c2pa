@@ -75,6 +75,10 @@ data "archive_file" "source" {
 
   # Exclude temporary files that change automatically and alter the zip hash
   excludes = [
+    "node_modules",
+    "package-lock.json",
+    "check_startup.js",
+    "inspect_exports.js",
     "__pycache__",
     "*.pyc",
     ".DS_Store",
@@ -91,7 +95,7 @@ data "archive_file" "source" {
 
 resource "google_storage_bucket_object" "function_archive" {
   for_each = toset(var.regions)
-  name   = "function_source.zip" 
+  name   = "function_source.${data.archive_file.source.output_md5}.zip" 
   bucket = google_storage_bucket.uploads[each.key].name
   source = data.archive_file.source.output_path
 }
@@ -108,8 +112,8 @@ resource "google_cloudfunctions2_function" "c2pa_signer" {
   }
 
   build_config {
-    runtime     = "python311" # Recommended to stick to 3.11 for broader C2PA compatibility/stability
-    entry_point = "c2pa_sign_pubsub"
+    runtime     = "nodejs20"
+    entry_point = "c2paSignPubSub"
     source {
       storage_source {
         bucket = google_storage_bucket.uploads[each.key].name

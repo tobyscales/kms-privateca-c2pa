@@ -6,3 +6,4 @@ terraform/*
 *.sh
 *.pem
 */_archive/*
+node_modules

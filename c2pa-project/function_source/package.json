@@ -1,0 +1,18 @@
+{
+  "name": "c2pa-signer-function",
+  "version": "1.0.0",
+  "description": "C2PA Signing Cloud Function",
+  "main": "index.js",
+  "dependencies": {
+    "@contentauth/c2pa-node": "^0.4.2",
+    "@google-cloud/functions-framework": "^3.3.0",
+    "@google-cloud/kms": "^4.0.0",
+    "@google-cloud/secret-manager": "^5.0.1",
+    "@google-cloud/security-private-ca": "^4.0.0",
+    "@google-cloud/storage": "^7.7.0",
+    "cbor-x": "^1.6.0"
+  },
+  "scripts": {
+        "artifactregistry-login": "npm_config_registry=https://registry.npmjs.org npx google-artifactregistry-auth"
+        }
+}
